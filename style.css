@@ -1,0 +1,396 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* API Related Styles */
+.api-loading {
+    text-align: center;
+    padding: 20px;
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.api-error {
+    padding: 20px;
+    text-align: center;
+    background: rgba(255, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.retry-button {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: #3498db;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.retry-button:hover {
+    background: #2980b9;
+}
+
+.comet-list {
+    list-style: none;
+    padding: 0;
+}
+
+.comet-item {
+    background: rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.comet-name {
+    display: block;
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    color: #3498db;
+}
+
+.comet-details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    color: #95a5a6;
+}
+
+/* API Settings Panel */
+.api-settings {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255,255,255,0.04);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 12px;
+    text-align: left;
+}
+
+.api-settings input[type="text"] {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.api-settings .retry-button {
+    background: #3b82f6;
+}
+
+.api-settings .retry-button[style*="background:#c0392b"] {
+    background: #c0392b;
+}
+
+.neo-list p { color: #ddd; }
+
+/* Embed styles */
+.embed-container {
+    width: 100%;
+    background: rgba(255,255,255,0.02);
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+@media (max-width: 640px) {
+    .embed-container iframe { height: 420px; }
+}
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(120deg, #023770ec 35%, #000116de 65%);
+    color: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+   .menu-button {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    padding: 0.5rem;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: background 0.3s ease;
+}
+.menu-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+.bar {
+    width: 20px;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 2px;
+}
+.nav-options {
+    display: none;
+    margin-left: 2rem;
+    gap: 1.5rem;
+}
+.nav-options.show {
+    display: flex;
+}
+.nav-link {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+/* Pages */
+.pages-container {
+    min-height: 100vh;
+}
+.page {
+    display: none;
+    padding: 6rem 2rem 2rem;
+    min-height: 100vh;
+}
+.page.active {
+    display: block;
+}
+/* Home Page */
+#home-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.logo-container {
+    max-width: 800px;
+}
+.logo {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    margin-bottom: 2rem;
+}
+.tagline {
+    font-size: 1.2rem;
+    color: #a0a0b8;
+    margin-bottom: 2rem;
+}
+/* Scan Page */
+.scan-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+.scan-title {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.camera-section {
+    margin-bottom: 3rem;
+}
+.camera-button {
+    background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+    border: none;
+    padding: 1.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+}
+.camera-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+}
+.camera-icon {
+    width: 60px;
+    height: 60px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+.camera-lens {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+}
+.camera-button span {
+    display: block;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+.instructions {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 3rem;
+    text-align: left;
+}
+.instructions h3 {
+    margin-bottom: 1rem;
+    color: #4ecdc4;
+}
+.instructions ol {
+    padding-left: 1.5rem;
+}
+.instructions li {
+    margin-bottom: 0.5rem;
+    color: #d0d0e0;
+}
+.download-section {
+    margin-top: 3rem;
+}
+.download-section h2 {
+    margin-bottom: 2rem;
+    color: #ffffff;
+}
+.store-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.store-button {
+    display: flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    text-decoration: none;
+    color: #ffffff;
+    transition: background 0.3s ease, transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.store-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+.store-icon {
+    font-size: 2rem;
+    margin-right: 1rem;
+}
+.store-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+.available {
+    font-size: 0.8rem;
+    color: #a0a0b8;
+}
+.store-name {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+/* About and Help Pages */
+.about-container,
+.help-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+.about-container h1,
+.help-container h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #4ecdc4;
+}
+.placeholder-content {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3rem;
+    border-radius: 12px;
+    text-align: center;
+    color: #a0a0b8;
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 1rem;
+    }
+ .nav-options.show {
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(10, 14, 33, 0.95);
+        padding: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .logo-title {
+        font-size: 2.5rem;
+    }
+     .scan-title {
+        font-size: 2rem;
+    }
+    .store-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .store-button {
+        width: 100%;
+        max-width: 300px;
+    }
+    .page {
+        padding: 5rem 1rem 1rem;
+    }
+}
+@media (max-width: 480px) {
+    .logo-title {
+        font-size: 2rem;
+    }
+    .scan-title {
+        font-size: 1.8rem;
+    }
+    .camera-button {
+        padding: 1.2rem;
+    }
+    .camera-icon {
+        width: 50px;
+        height: 50px;
+    }
+    .camera-lens {
+        width: 25px;
+        height: 25px;
+    }
+}
